@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>霧海唯一玩家｜阿姆書坊</title>
+<meta name="description" content="現代工程師穿越異世界，成為唯一玩家，從被拍賣的奴隸經營成霧海之王。每日更新，免費閱讀。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f4f1ea;--card:#fffdf8;--text:#26221c;--muted:#7a7264;--accent:#b8860b;--accent2:#8a6508;--border:#e3dccb;--reader-bg:#f7f3e9;--reader-text:#2b2620}
+body.dark{--bg:#14161a;--card:#1e2126;--text:#e8e4da;--muted:#9a958a;--accent:#e0aa3e;--accent2:#e0aa3e;--border:#33373f;--reader-bg:#17191d;--reader-text:#ddd8cc}
+body{font-family:"Noto Serif TC","Songti TC",serif;background:var(--bg);color:var(--text);min-height:100dvh}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 90px}
+.topbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;height:50px;padding:0 16px;max-width:720px;margin:0 auto}
+.topbar .brand{font-weight:700;font-size:17px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:38px;height:38px;border-radius:10px;font-size:18px;display:flex;align-items:center;justify-content:center;color:var(--text)}
+.iconbtn:active{background:var(--border)}
+.hero{padding:22px 0 6px;text-align:center}
+.hero img.cover{width:min(240px,62vw);aspect-ratio:3/4;object-fit:cover;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.hero h1{font-size:30px;margin:16px 0 6px;letter-spacing:2px}
+.hero .author{color:var(--muted);font-size:14px}
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.tag{border:1px solid var(--accent);color:var(--accent2);border-radius:999px;padding:3px 12px;font-size:13px}
+.stats{display:flex;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 6px;margin:6px 0 16px}
+.stat{flex:1;text-align:center}
+.stat b{display:block;font-size:19px;color:var(--accent2)}
+.stat span{font-size:12px;color:var(--muted)}
+.synopsis{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;line-height:1.85;font-size:15.5px;white-space:pre-line}
+.voteRow{display:flex;gap:10px;align-items:center;justify-content:center;margin:16px 0 4px}
+.voteBtn{border:1px solid var(--border);background:var(--card);border-radius:999px;padding:8px 18px;font-size:15px;color:var(--text)}
+.voteBtn.on{border-color:var(--accent);color:var(--accent2);font-weight:700}
+.note{font-size:12px;color:var(--muted);text-align:center;line-height:1.7;margin-top:8px}
+h2.sec{font-size:18px;margin:26px 0 10px}
+h2.sec small{color:var(--muted);font-size:13px;font-weight:400}
+.tocItem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 14px;margin-bottom:8px;font-size:15.5px;color:var(--text)}
+.tocItem .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tocItem .meta{font-size:12px;color:var(--muted);white-space:nowrap}
+.tocItem.read .t{color:var(--muted)}
+.bmItem{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:11px 14px;margin-bottom:8px;font-size:14.5px}
+.bmItem .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;color:var(--text)}
+.bmItem .del{color:var(--muted);font-size:16px;padding:4px 8px}
+.bottomBar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--border);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bottomBar .inner{max-width:720px;margin:0 auto;display:flex;gap:10px}
+.primary{flex:1;background:var(--accent);color:#fff;font-size:16.5px;font-weight:700;border-radius:12px;padding:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ghost{border:1px solid var(--border);border-radius:12px;padding:13px 18px;font-size:15px;background:var(--card);white-space:nowrap;color:var(--text)}
+#reader{position:fixed;inset:0;z-index:50;background:var(--reader-bg);color:var(--reader-text);display:none;flex-direction:column}
+#reader.open{display:flex}
+.rTop{height:46px;display:flex;align-items:center;gap:4px;padding:0 8px;font-size:13.5px;color:var(--muted)}
+.rTop .chName{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:6px}
+#rViewport{flex:1;overflow:hidden;position:relative}
+#rContent{height:100%;padding:6px 20px;column-gap:40px;transition:transform .28s ease;will-change:transform}
+#rContent h2{font-size:1.35em;line-height:1.5;margin-bottom:1em;text-align:center}
+#rContent p{line-height:1.95;text-indent:2em;margin-bottom:.9em;text-align:justify;word-break:break-word}
+#rContent img.illus{width:100%;border-radius:10px;margin-bottom:1em;display:block}
+.rBottom{height:52px;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:13px;color:var(--muted)}
+.rBottom .pg{flex:1;text-align:center;white-space:nowrap}
+.rBtn{border:1px solid var(--border);border-radius:9px;padding:7px 13px;font-size:13.5px;color:var(--reader-text);background:transparent;white-space:nowrap}
+.rBtn:disabled{opacity:.35}
+#rMenu{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--border);padding:14px 16px;display:none;z-index:5}
+#rMenu.open{display:block}
+#rMenu .row{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px;color:var(--text)}
+#rMenu .row:last-child{margin-bottom:0}
+#rMenu input[type=range]{flex:1;accent-color:var(--accent)}
+.menuBtn{flex:1;border:1px solid var(--border);border-radius:10px;padding:10px 4px;font-size:14px;background:var(--card);color:var(--text);white-space:nowrap}
+#endSheet{position:fixed;inset:0;z-index:60;background:var(--reader-bg);color:var(--reader-text);display:none;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;gap:14px}
+#endSheet.open{display:flex}
+#endSheet h3{font-size:22px}
+#endSheet p{color:var(--muted);line-height:1.8;font-size:15px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:rgba(20,20,20,.88);color:#fff;padding:9px 18px;border-radius:999px;font-size:14px;z-index:99;opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="brand">📖 阿姆書坊</div><button class="iconbtn" id="themeBtn" aria-label="日夜模式">🌙</button></div>
+<div class="wrap" id="home"></div>
+<div class="bottomBar"><div class="inner">
+  <button class="ghost" onclick="document.getElementById('toc').scrollIntoView({behavior:'smooth'})">目錄</button>
+  <button class="primary" id="continueBtn">開始閱讀</button>
+</div></div>
+
+<div id="reader">
+  <div class="rTop"><button class="iconbtn" onclick="closeReader()" aria-label="返回">←</button><div class="chName" id="rChName"></div><button class="iconbtn" onclick="addBookmark()" aria-label="加書籤">🔖</button><button class="iconbtn" onclick="toggleMenu()" aria-label="設定">☰</button></div>
+  <div id="rViewport"><div id="rContent"></div>
+    <div id="rMenu">
+      <div class="row"><span>字體</span><button class="menuBtn" onclick="setFont(-1)">A−</button><span id="fontVal"></span><button class="menuBtn" onclick="setFont(1)">A＋</button><button class="menuBtn" id="menuTheme" onclick="toggleTheme()">夜間</button></div>
+      <div class="row"><button class="menuBtn" onclick="goChapter(cur-1)">上一章</button><button class="menuBtn" onclick="closeReader();setTimeout(()=>document.getElementById('toc').scrollIntoView(),50)">目錄</button><button class="menuBtn" onclick="addBookmark()">加書籤</button><button class="menuBtn" onclick="goChapter(cur+1)">下一章</button></div>
+      <div class="row"><span id="progLabel"></span><input type="range" id="progRange" min="0" max="100" value="0" oninput="seekPage(this.value)"></div>
+    </div>
+  </div>
+  <div class="rBottom"><button class="rBtn" id="prevBtn" onclick="turnPage(-1)">上一頁</button><div class="pg" id="pageInfo"></div><button class="rBtn" id="nextBtn" onclick="turnPage(1)">下一頁</button></div>
+</div>
+
+<div id="endSheet"></div>
+<div class="toast" id="toast"></div>
+<script src="data.js"></script>
+<script>
+const B=window.BOOK_DATA, $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let settings=store.get('amu_settings',{font:18,theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'});
+let progress=store.get('amu_progress',null);
+let bookmarks=store.get('amu_bookmarks',[]);
+let votes=store.get('amu_votes',{book:0,ch:{}});
+let views=store.get('amu_views',{total:0,ch:{},last:{}});
+let cur=0,page=0,pages=1,colW=0;
+function applyTheme(){document.body.classList.toggle('dark',settings.theme==='dark');$('themeBtn').textContent=settings.theme==='dark'?'☀️':'🌙';const mt=$('menuTheme');if(mt)mt.textContent=settings.theme==='dark'?'日間':'夜間';store.set('amu_settings',settings)}
+function toggleTheme(){settings.theme=settings.theme==='dark'?'light':'dark';applyTheme()}
+$('themeBtn').onclick=toggleTheme;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function fmt(n){return n>=10000?(n/10000).toFixed(1).replace(/\.0$/,'')+'萬':n}
+function renderHome(){
+  const readSet=new Set(Object.keys(views.ch).map(Number));
+  let h='<div class="hero">'+(B.cover?'<img class="cover" src="'+B.cover+'" alt="封面">':'')+'<h1>'+B.title+'</h1><div class="author">作者：'+B.author+' · 連載中 · 每日更新</div>'
+  +'<div class="tags">'+B.genre.map(g=>'<span class="tag">'+g+'</span>').join('')+'</div></div>'
+  +'<div class="stats"><div class="stat"><b>'+B.chapters.length+'</b><span>已連載章節</span></div><div class="stat"><b>'+fmt(B.totalWords)+'</b><span>總字數</span></div><div class="stat"><b>'+views.total+'</b><span>本機閱讀次數</span></div><div class="stat"><b>'+(votes.book===1?'👍':votes.book===-1?'👎':'—')+'</b><span>我的評分</span></div></div>'
+  +'<div class="synopsis">'+B.synopsis+'</div>'
+  +'<div class="voteRow"><button class="voteBtn '+(votes.book===1?'on':'')+'" onclick="voteBook(1)">👍 讚</button><button class="voteBtn '+(votes.book===-1?'on':'')+'" onclick="voteBook(-1)">👎 倒讚</button></div>'
+  +'<div class="note">公開閱讀版：閱讀進度、書籤、讚與閱讀次數都只記錄在你自己的瀏覽器（本機計數，非全站統計），清除瀏覽器資料後會消失。</div>';
+  if(bookmarks.length){h+='<h2 class="sec">🔖 我的書籤 <small>'+bookmarks.length+' 個</small></h2>'+bookmarks.map((b,i)=>'<div class="bmItem"><button class="t" onclick="openChapter('+b.ch+','+b.ratio+')">'+b.title+' · 第'+(b.page+1)+'頁</button><button class="del" onclick="delBookmark('+i+')" aria-label="刪除書籤">✕</button></div>').join('')}
+  h+='<h2 class="sec" id="toc">目錄 <small>共 '+B.chapters.length+' 章 · 最新 '+B.chapters[B.chapters.length-1].title+'</small></h2>';
+  h+=B.chapters.map((c,i)=>'<button class="tocItem '+(readSet.has(c.n)?'read':'')+'" onclick="openChapter('+i+',0)"><span class="t">'+c.title+'</span><span class="meta">'+(views.ch[c.n]?'👁 '+views.ch[c.n]+' · ':'')+(votes.ch[c.n]===1?'👍 · ':votes.ch[c.n]===-1?'👎 · ':'')+fmt(c.words)+'字</span></button>').join('');
+  $('home').innerHTML=h;
+  $('continueBtn').textContent=progress?('繼續閱讀 · '+B.chapters[progress.ch].title):'開始閱讀 · 第一章';
+  $('continueBtn').onclick=()=>progress?openChapter(progress.ch,progress.ratio):openChapter(0,0);
+}
+function voteBook(v){votes.book=votes.book===v?0:v;store.set('amu_votes',votes);renderHome();toast(votes.book===1?'已按讚 👍':votes.book===-1?'已倒讚 👎':'已取消評分')}
+function delBookmark(i){bookmarks.splice(i,1);store.set('amu_bookmarks',bookmarks);renderHome();toast('書籤已刪除')}
+function countView(n){const now=Date.now();if(now-(views.last[n]||0)>30*60*1000){views.total++;views.ch[n]=(views.ch[n]||0)+1;views.last[n]=now;store.set('amu_views',views)}}
+function openChapter(i,ratio){
+  if(i<0||i>=B.chapters.length)return;
+  cur=i;const c=B.chapters[i];countView(c.n);
+  $('reader').classList.add('open');$('endSheet').classList.remove('open');$('rMenu').classList.remove('open');
+  $('rChName').textContent=c.title;
+  $('rContent').innerHTML='<h2>'+c.title+'</h2>'+(c.illus?'<img class="illus" src="'+c.illus+'" alt="章節插畫">':'')+c.paras.map(p=>'<p>'+p.replace(/</g,'&lt;')+'</p>').join('');
+  requestAnimationFrame(()=>{layout();page=Math.min(pages-1,Math.round((ratio||0)*(pages-1)));showPage()});
+}
+function layout(){
+  const vp=$('rViewport'),ct=$('rContent');
+  colW=Math.min(vp.clientWidth-40,680);
+  ct.style.fontSize=settings.font+'px';
+  ct.style.columnWidth=colW+'px';
+  pages=Math.max(1,Math.round(ct.scrollWidth/(colW+40)));
+  $('fontVal').textContent=settings.font;
+}
+function showPage(){
+  page=Math.max(0,Math.min(pages-1,page));
+  $('rContent').style.transform='translateX('+(-page*(colW+40))+'px)';
+  $('pageInfo').textContent='第 '+(page+1)+' / 共 '+pages+' 頁';
+  $('prevBtn').disabled=page===0&&cur===0;
+  $('nextBtn').textContent=page===pages-1?(cur<B.chapters.length-1?'下一章':'章末'):'下一頁';
+  $('progRange').value=pages>1?Math.round(page/(pages-1)*100):0;
+  $('progLabel').textContent=B.chapters[cur].title+' '+(page+1)+'/'+pages;
+  progress={ch:cur,page:page,ratio:pages>1?page/(pages-1):0};store.set('amu_progress',progress);
+}
+function turnPage(d){
+  if(d>0&&page>=pages-1){if(cur<B.chapters.length-1)openChapter(cur+1,0);else showEnd();return}
+  if(d<0&&page<=0){if(cur>0)openChapter(cur-1,1);return}
+  page+=d;showPage();
+}
+function goChapter(i){if(i>=0&&i<B.chapters.length)openChapter(i,0);else toast(i<0?'已是第一章':'已是最新章')}
+function seekPage(v){page=Math.round(v/100*(pages-1));showPage()}
+function setFont(d){const ratio=pages>1?page/(pages-1):0;settings.font=Math.max(14,Math.min(26,settings.font+d));store.set('amu_settings',settings);layout();page=Math.round(ratio*(pages-1));showPage()}
+function toggleMenu(){$('rMenu').classList.toggle('open')}
+function addBookmark(){
+  const c=B.chapters[cur],ratio=pages>1?page/(pages-1):0;
+  if(bookmarks.some(b=>b.ch===cur&&b.page===page)){toast('這個位置已有書籤');return}
+  bookmarks.unshift({ch:cur,page:page,ratio:ratio,title:c.title,ts:Date.now()});
+  store.set('amu_bookmarks',bookmarks);toast('書籤已加入 🔖');
+}
+function voteChapter(v){const n=B.chapters[cur].n;votes.ch[n]=votes.ch[n]===v?0:v;store.set('amu_votes',votes);showEnd()}
+function showEnd(){
+  const c=B.chapters[cur],v=votes.ch[c.n]||0;
+  $('endSheet').innerHTML='<h3>'+c.title+' · 讀完</h3>'
+  +'<p>目前已更新 '+B.chapters.length+' 章，每日上午更新新章節。<br>本機閱讀次數：'+views.total+' 次（只記在你的瀏覽器）</p>'
+  +'<div class="voteRow"><button class="voteBtn '+(v===1?'on':'')+'" onclick="voteChapter(1)">👍 本章讚</button><button class="voteBtn '+(v===-1?'on':'')+'" onclick="voteChapter(-1)">👎 本章倒讚</button></div>'
+  +'<button class="primary" style="flex:none;width:min(320px,80vw)" onclick="closeReader()">回書坊首頁</button>'
+  +'<button class="ghost" onclick="document.getElementById(\'endSheet\').classList.remove(\'open\');page=pages-1;showPage()">回本章最後一頁</button>';
+  $('endSheet').classList.add('open');
+}
+function closeReader(){$('reader').classList.remove('open');$('endSheet').classList.remove('open');renderHome();window.scrollTo(0,0)}
+let touchX=null,touchY=null;
+$('rViewport').addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;touchY=e.touches[0].clientY},{passive:true});
+$('rViewport').addEventListener('touchend',e=>{
+  if(touchX===null)return;
+  const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;
+  if(!$('rMenu').classList.contains('open')){
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){turnPage(dx<0?1:-1)}
+    else if(Math.abs(dx)<10&&Math.abs(dy)<10){
+      const x=e.changedTouches[0].clientX,w=innerWidth;
+      if(x<w*0.33)turnPage(-1);else if(x>w*0.67)turnPage(1);else toggleMenu();
+    }
+  }
+  touchX=null;
+},{passive:true});
+$('rViewport').addEventListener('click',e=>{
+  if('ontouchstart' in window)return;
+  if($('rMenu').classList.contains('open')){if(!e.target.closest('#rMenu'))$('rMenu').classList.remove('open');return}
+  const x=e.clientX,w=innerWidth;
+  if(x<w*0.33)turnPage(-1);else if(x>w*0.67)turnPage(1);else toggleMenu();
+});
+addEventListener('resize',()=>{if($('reader').classList.contains('open')){const r=pages>1?page/(pages-1):0;layout();page=Math.round(r*(pages-1));showPage()}});
+addEventListener('keydown',e=>{if(!$('reader').classList.contains('open'))return;if(e.key==='ArrowRight')turnPage(1);if(e.key==='ArrowLeft')turnPage(-1);if(e.key==='Escape')closeReader()});
+applyTheme();renderHome();
+</script>
+</body>
+</html>
